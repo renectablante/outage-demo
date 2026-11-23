@@ -192,9 +192,10 @@ Rules:
 - Use "billing" only if the sample tickets are mostly about bills or charges AND the facts show no network
   evidence (few silent routers, no alarm). In that case say plainly in the summary that this does not look
   like a network fault."""
-    msg = client.messages.create(model=MODEL, max_tokens=800,
+    msg = client.messages.create(model=MODEL, max_tokens=2000,
                                  messages=[{"role": "user", "content": prompt}])
-    text = msg.content[0].text
+    # The reply may start with a "thinking" block, so join only the text blocks.
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     data = json.loads(text[text.index("{"): text.rindex("}") + 1])
     if tier != "HIGH":
         data["sms_en"] = data["sms_fil"] = None
