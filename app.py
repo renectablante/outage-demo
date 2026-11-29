@@ -230,7 +230,8 @@ def analyse(ev, tier, reasons, tickets, simulate_outage=False):
 
 # ---------- 4b. RESULTS MODEL (transparent arithmetic, invented inputs) ----------
 DEFAULTS = dict(contact_pct=33, cost=2.50, defl_notified_pct=50, defl_today_pct=20,
-                window=120, delay=3, ivr_delay=50, incidents_month=1500)
+                window=120, delay=3, ivr_delay=50, incidents_month=1500,
+                running_cost=120000)
 
 
 def _share_after(t, window):
@@ -414,9 +415,68 @@ display:flex;align-items:center;justify-content:center;margin:0 auto 4px;}
 .stButton>button:hover{border-color:var(--teal);color:var(--teal);}
 .stButton>button[kind="primary"]{background:linear-gradient(180deg,#2DD4BF,#1fb5a2);color:#04201C;border:none;}
 .stButton>button[kind="primary"]:hover{filter:brightness(1.08);color:#04201C;}
-button[data-baseweb="tab"]{font-size:15px;font-weight:600;}
-details[data-testid="stExpander"]{border:1px solid var(--line);border-radius:12px;background:var(--panel2);}
+div[data-baseweb="tab-list"]{gap:10px;padding:4px 0 12px;}
+div[data-baseweb="tab-highlight"],div[data-baseweb="tab-border"]{display:none!important;}
+button[data-baseweb="tab"]{height:auto;padding:11px 26px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);}
+button[data-baseweb="tab"] p{font-size:16px;font-weight:700;color:var(--muted);}
+button[data-baseweb="tab"]:hover{border-color:var(--teal);}
+button[data-baseweb="tab"]:hover p{color:var(--text);}
+button[data-baseweb="tab"][aria-selected="true"]{background:linear-gradient(180deg,#2DD4BF,#1fb5a2);border-color:transparent;box-shadow:0 6px 18px rgba(45,212,191,.28);}
+button[data-baseweb="tab"][aria-selected="true"] p{color:#04201C;}
+[data-testid="stExpander"] details{border:1px solid var(--line);border-radius:12px;background:var(--panel2);}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr);}}
+.st-key-view_nav [data-testid="stWidgetLabel"]{display:none;}
+.st-key-view_nav [role="radiogroup"]{gap:10px;background:transparent!important;border:none!important;padding:0!important;}
+.st-key-view_nav button[data-variant="segmented_control"]{min-height:52px;padding:0 30px;border-radius:14px;border:1.5px solid #34466e;
+background:var(--panel2);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.st-key-view_nav button[data-variant="segmented_control"] p{font-size:17px;font-weight:700;color:inherit!important;}
+.st-key-view_nav button[data-variant="segmented_control"]:hover{border-color:var(--teal);}
+.st-key-view_nav button[data-variant="segmented_control"][data-selected="true"]{background:linear-gradient(180deg,#2DD4BF,#1fb5a2);
+color:#04201C;border-color:transparent;box-shadow:0 8px 22px rgba(45,212,191,.38);}
+.xhead{margin:4px 0 14px;}
+.xhead h2{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:400;color:var(--text);margin:0;letter-spacing:-.01em;line-height:1.15;}
+.xhead p{font-size:15.5px;color:var(--muted);margin:8px 0 0;max-width:980px;line-height:1.55;}
+.xcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 18px;}
+.xcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28);}
+.xcard.main{border-top:5px solid var(--teal);}
+.xcard .xl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+.xcard .xrow{display:flex;gap:24px;margin-top:14px;align-items:stretch;}
+.xcard .xb{flex:1;min-width:0;}
+.xcard .xdiv{width:1px;background:var(--line);}
+.xcard .xk{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px;}
+.xcard .xv{font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:1;color:var(--text);letter-spacing:-.02em;}
+.xcard .xv.sm{font-size:34px;color:var(--muted);}
+.xcard .xn{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.4;}
+.xcard .xf{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:13px;color:var(--muted);line-height:1.45;}
+.xcard .xf b{color:var(--text);}
+.xsum{font-size:16.5px;line-height:1.6;color:var(--text);max-width:1050px;margin:0 0 16px;}
+</style>"""
+
+
+
+EXEC_CSS = """<style>
+:root{--bg:#F6F4EF;--panel:#FFFFFF;--panel2:#F1EEE6;--line:#DDD8CB;--text:#14213D;--muted:#5A6275;--teal:#0B7A75;--green:#0B7A75;
+--amber:#B7791F;--red:#B3382C;--slate:#5A6275;--violet:#6D4BC4;--blue:#2563A8;}
+.stApp{background:#F6F4EF!important;}
+.stApp [data-testid="stMarkdownContainer"],.stApp [data-testid="stWidgetLabel"] *,.stApp summary *{color:#14213D;}
+.kpi,[class*="st-key-p_"],.xcard{box-shadow:0 2px 14px rgba(20,33,61,.08)!important;}
+.st-key-view_nav button[data-variant="segmented_control"]{background:#FFFFFF;border:1.5px solid #CFC9BA;color:#14213D;box-shadow:0 2px 8px rgba(20,33,61,.08);}
+.st-key-view_nav button[data-variant="segmented_control"]:hover{border-color:#14213D;}
+.st-key-view_nav button[data-variant="segmented_control"][data-selected="true"]{background:#14213D;color:#FFFFFF;border-color:#14213D;box-shadow:0 8px 20px rgba(20,33,61,.28);}
+.stApp button[data-variant="segmented_control"] [data-testid="stMarkdownContainer"],.stApp button[data-variant="segmented_control"] p{color:inherit!important;}
+.stApp button[data-variant="segmented_control"]{background:#FFFFFF;color:#14213D;border-color:#CFC9BA;}
+.stApp button[data-variant="segmented_control"][data-selected="true"]{background:#0B7A75;color:#FFFFFF;border-color:#0B7A75;}
+.st-key-view_nav button[data-variant="segmented_control"][data-selected="true"]{background:#14213D;border-color:#14213D;}
+.stButton>button{background:#FFFFFF;color:#14213D;border:1px solid #CFC9BA;}
+[data-testid="stExpander"] details{background:#FFFFFF!important;border:1px solid #DDD8CB!important;}
+[data-testid="stExpander"] summary{background:#FFFFFF!important;border-radius:12px;}
+[data-testid="stExpander"] summary:hover{background:#F1EEE6!important;}
+[data-testid="stExpander"] summary *{color:#14213D!important;}
+[data-testid="stNumberInput"] [data-baseweb="input"],[data-testid="stNumberInput"] [data-baseweb="base-input"]{background:#FFFFFF!important;border-color:#CFC9BA!important;}
+[data-testid="stNumberInput"] input{background:#FFFFFF!important;color:#14213D!important;-webkit-text-fill-color:#14213D!important;}
+[data-testid="stNumberInput"] button{background:#F1EEE6!important;color:#14213D!important;}
+.callout.amber{color:#7A4E0C;} .callout.violet{color:#43308A;} .callout.red{color:#8A2A20;} .callout.teal{color:#085A56;}
+.chip.slate{color:#5A6275;}
 </style>"""
 
 
@@ -712,30 +772,44 @@ def html_table(headers, rows):
     return f'<table class="tbl"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
 
+def xcard(label, blocks, foot="", main=False):
+    """Executive summary card. blocks = [(small label, big value, note, 'big'|'sm'), ...]"""
+    parts = []
+    for i, (k, v, n, size) in enumerate(blocks):
+        if i:
+            parts.append('<div class="xdiv"></div>')
+        parts.append(f'<div class="xb"><div class="xk">{k}</div><div class="xv{" sm" if size == "sm" else ""}">{v}</div>'
+                     f'<div class="xn">{n}</div></div>')
+    f = f'<div class="xf">{foot}</div>' if foot else ""
+    return f'<div class="xcard{" main" if main else ""}"><div class="xl">{label}</div><div class="xrow">{"".join(parts)}</div>{f}</div>'
+
+
 def arrival_svg(r, p):
-    W, H = 1240, 226
+    """Light-theme chart for the executive view: when customers hear, today vs with the system."""
+    W, H = 1240, 232
     L, Rr = 20, 20
     win = p["window"]
+    NAVY, MUTED, TEAL, AMBER = "#14213D", "#5A6275", "#0B7A75", "#B7791F"
 
     def X(m):
         return L + (W - L - Rr) * min(m, win) / win
 
     s = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="When customers would hear">']
-    s.append(f'<text x="{L}" y="18" font-size="12.5" fill="#8DA0C2">Customer contacts arrive evenly over {win} minutes (assumption)</text>')
-    s.append(f'<rect x="{L}" y="30" width="{W - L - Rr}" height="62" rx="8" fill="#7C8DAE" fill-opacity=".16"/>')
-    rows = [("The system's message", r["sys_t"], "#2DD4BF", 108), ("Today's first customer information", r["today_t"], "#F5B83D", 150)]
-    for label, t, col, y in rows:
+    s.append(f'<text x="{L}" y="18" font-size="13" fill="{MUTED}">Customer contacts arrive evenly over {win} minutes (assumption)</text>')
+    s.append(f'<rect x="{L}" y="30" width="{W - L - Rr}" height="62" rx="8" fill="{NAVY}" fill-opacity=".07"/>')
+    rows = [("The system's message", r["sys_t"], TEAL, 112, "#FFFFFF"), ("Today's first customer information", r["today_t"], AMBER, 158, "#FFFFFF")]
+    for label, t, col, y, ink in rows:
         left = _share_after(t, win)
-        s.append(f'<rect x="{X(t):.1f}" y="{y}" width="{max(X(win) - X(t), 2):.1f}" height="28" rx="8" fill="{col}" fill-opacity=".85"/>')
-        s.append(f'<line x1="{X(t):.1f}" y1="30" x2="{X(t):.1f}" y2="{y + 28}" stroke="{col}" stroke-width="2"/>')
-        if X(win) - X(t) > 420:
-            s.append(f'<text x="{X(t) + 12:.1f}" y="{y + 19}" font-size="13.5" font-weight="700" fill="#0A1020">{label}: minute {t:.0f}</text>')
+        s.append(f'<rect x="{X(t):.1f}" y="{y}" width="{max(X(win) - X(t), 2):.1f}" height="30" rx="8" fill="{col}"/>')
+        s.append(f'<line x1="{X(t):.1f}" y1="30" x2="{X(t):.1f}" y2="{y + 30}" stroke="{col}" stroke-width="2"/>')
+        txt = f"{label}: minute {t:.0f}  ·  {left:.0%} of contacts still to come"
+        if X(win) - X(t) > 640:
+            s.append(f'<text x="{X(t) + 14:.1f}" y="{y + 20}" font-size="14" font-weight="700" fill="{ink}">{txt}</text>')
         else:
-            s.append(f'<text x="{X(t) - 12:.1f}" y="{y + 19}" text-anchor="end" font-size="13.5" font-weight="700" fill="{col}">{label}: minute {t:.0f}</text>')
-        s.append(f'<text x="{W - Rr}" y="{y - 10}" text-anchor="end" font-size="12" fill="{col}">{left:.0%} of contacts still to come</text>')
+            s.append(f'<text x="{X(t) - 12:.1f}" y="{y + 20}" text-anchor="end" font-size="14" font-weight="700" fill="{col}">{txt}</text>')
     for m in range(0, win + 1, 30):
-        s.append(f'<text x="{X(m):.1f}" y="206" text-anchor="middle" font-size="11.5" fill="#8DA0C2">{m}</text>')
-    s.append(f'<text x="{W / 2}" y="226" text-anchor="middle" font-size="12" fill="#8DA0C2">minutes since the first sign of trouble</text>')
+        s.append(f'<text x="{X(m):.1f}" y="210" text-anchor="middle" font-size="12" fill="{MUTED}">{m}</text>')
+    s.append(f'<text x="{W / 2}" y="228" text-anchor="middle" font-size="12.5" fill="{MUTED}">minutes since the first sign of trouble</text>')
     s.append("</svg>")
     return "".join(s)
 
@@ -746,9 +820,25 @@ def _mins():
     return [f["minute"] for f in FRAMES[ch]]
 
 
+VIEWS = ["Operations console", "Business impact"]
+
+
 def _on_scenario():
     ss = st.session_state
-    ss["minute"] = _mins()[0]
+    if ss.get("scenario") is None:          # clicking the selected option again would clear it: put it back
+        ss["scenario"] = ss.get("_last_scen", SCENARIOS[0])
+        return
+    if ss["scenario"] != ss.get("_last_scen"):
+        ss["minute"] = _mins()[0]
+        ss["playing"] = False
+    ss["_last_scen"] = ss["scenario"]
+
+
+def _on_view():
+    ss = st.session_state
+    if ss.get("view") is None:
+        ss["view"] = ss.get("_last_view", VIEWS[0])
+    ss["_last_view"] = ss["view"]
     ss["playing"] = False
 
 
@@ -892,7 +982,19 @@ def render_console(choice, frames, ev, tier, reasons, tickets, sim_fail, minute)
                             unsafe_allow_html=True)
 
 
-def render_impact(frames):
+
+def header_html(subtitle):
+    return (
+        '<div class="hdr"><div class="brand">'
+        '<svg width="40" height="40" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#14304A"/>'
+        '<path d="M9.5 15a12 12 0 0 1 17 0" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round"/>'
+        '<path d="M13.2 18.8a6.8 6.8 0 0 1 9.6 0" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>'
+        '<circle cx="18" cy="23.5" r="2.6" fill="#F4506B"/></svg>'
+        f'<div><div class="bt">Outage Early-Warning</div><div class="bs">{subtitle}</div></div></div>'
+        '<div><span class="chip amber">SIMULATED DATA</span><span class="chip">Nothing is sent to customers</span></div></div>')
+
+
+def render_impact(choice, frames):
     top = st.container()
     p = dict(DEFAULTS)
     with st.expander("Assumptions behind these numbers (change them and watch the results move)"):
@@ -905,48 +1007,71 @@ def render_impact(frames):
         p["delay"] = a2.number_input("Minutes from HIGH to customer message (approval + delivery)", 0, 30, DEFAULTS["delay"])
         p["ivr_delay"] = a1.number_input("Minutes from NOC alarm to today's first customer information", 0, 240, DEFAULTS["ivr_delay"])
         p["incidents_month"] = a2.number_input("Network incidents per month", 100, 10000, DEFAULTS["incidents_month"], 100)
+        p["running_cost"] = a1.number_input("Annual running cost: SMS and AI ($)", 0, 2000000, DEFAULTS["running_cost"], 10000)
 
     r = incident_value(frames, p)
+    name = SCEN_INFO[choice[0]][0]
+    inc_m = p["incidents_month"]
+    inc_y = inc_m * 12
     with top:
-        with st.container(key="p_i1"):
-            st.markdown(title("What this incident is worth", "Simulated, from the scenario selected above"), unsafe_allow_html=True)
-            if r is None:
-                naive = next((f for f in frames if f["tickets_last_15min"] >= 20), None)
-                if naive:
-                    st.markdown(
-                        '<div class="callout violet"><b>The wrong alert avoided.</b> A detector that only watches complaint volume '
-                        f"would have raised an outage alert at minute {naive['minute']} and told about {naive['routers_total']} "
-                        "customers there is a network problem when there is none. This system held back and flagged it as a likely "
-                        "billing issue. No savings are claimed here; the value is the wrong alert avoided.</div>",
-                        unsafe_allow_html=True)
-                else:
-                    st.markdown('<div class="callout teal">This incident never reaches HIGH confidence in the replay, so no value is claimed.</div>',
-                                unsafe_allow_html=True)
+        st.markdown(f'<div class="xhead"><h2>Business impact</h2><p>Estimated care-cost saving from telling customers early, '
+                    f'for the scenario selected: <b>{esc(name)}</b>. Illustrative figures; the 90-day pilot replaces each '
+                    "assumption with a measured number.</p></div>", unsafe_allow_html=True)
+        if r is None:
+            naive = next((f for f in frames if f["tickets_last_15min"] >= 20), None)
+            if naive:
+                st.markdown(
+                    '<div class="callout violet"><b>The wrong alert avoided.</b> A detector that only watches complaint volume '
+                    f"would have raised an outage alert at minute {naive['minute']} and told about {naive['routers_total']} "
+                    "customers there is a network problem when there is none. This system held back and flagged it as a likely "
+                    "billing issue. No savings are claimed here; the value is the wrong alert avoided.</div>",
+                    unsafe_allow_html=True)
             else:
-                cards = [kpi("Contacts expected", f"{r['contacts']:.0f}", "Affected customers who would contact care"),
-                         kpi("Contacts avoided (net)", f"{r['net']:.0f}", f"{r['net'] / r['contacts']:.0%} of expected contacts", "#34D399"),
-                         kpi("Care cost saved", usd(r["per_incident"]), "Per incident, before running costs", "#34D399"),
-                         kpi("Customers hear at", f"min {r['sys_t']:.0f}", f"Today: first information at about min {r['today_t']:.0f}", "#2DD4BF")]
-                st.markdown('<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + "".join(cards) + "</div>"
+                st.markdown('<div class="callout teal">This incident never reaches HIGH confidence in the replay, so no value is claimed.</div>',
+                            unsafe_allow_html=True)
+        else:
+            month = r["per_incident"] * inc_m
+            year = r["per_incident"] * inc_m * 12
+            net_year = year - p["running_cost"]
+            share = r["net"] / r["contacts"]
+            st.markdown(f'<div class="xsum">Customers would hear at about <b>minute {r["sys_t"]:.0f}</b> instead of minute '
+                        f'<b>{r["today_t"]:.0f}</b>. That avoids about <b>{share:.0%}</b> of the contacts an incident like this '
+                        f'creates. If every incident looked like this one, the saving is about <b>{usd(year)} a year</b> '
+                        "before running costs.</div>", unsafe_allow_html=True)
+            cards = [
+                xcard("Per incident",
+                      [("Estimated cost saved", usd(r["per_incident"]), "Care cost avoided", "big"),
+                       ("Contacts avoided", f'{r["net"]:.0f}', f'of {r["contacts"]:.0f} expected', "sm")], main=True),
+                xcard("Per month",
+                      [("Estimated cost saved", usd(month), "Before running costs", "big"),
+                       ("Estimated incidents", f"{inc_m:,}", "a month", "sm")], main=True),
+                xcard("Per year",
+                      [("Estimated cost saved", usd(year), "Before running costs", "big"),
+                       ("Estimated incidents", f"{inc_y:,}", "a year", "sm")],
+                      foot=f"After running costs of about {usd(p['running_cost'])} a year: <b>{usd(net_year)}</b>", main=True),
+            ]
+            st.markdown('<div class="xcards">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+            with st.container(key="p_i1"):
+                st.markdown(title("When customers hear", "Why earlier messages avoid contacts")
                             + arrival_svg(r, p)
                             + f'<div class="note">Contacts are assumed to arrive evenly over {p["window"]} minutes, so every minute '
                               "earlier removes a slice of them.</div>", unsafe_allow_html=True)
 
         with st.container(key="p_i2"):
             rows = []
-            for name, fr in FRAMES.items():
+            for nm, fr in FRAMES.items():
                 v = incident_value(fr, p)
                 if v:
-                    rows.append([esc(name), f"{v['sys_t']:.0f}", f"{v['today_t']:.0f}", f"{v['net']:.1f}",
-                                 usd(v["per_incident"]), usd(v["annual"])])
-            st.markdown(title("Scenarios side by side", "Care-cost view") + html_table(
-                ["Scenario", "Message at (min)", "Today's first info at (min)", "Contacts avoided", "Saved per incident",
-                 "If every incident looked like this, per year"], rows)
+                    rows.append([esc(nm), f"{v['sys_t']:.0f}", f"{v['today_t']:.0f}", f"{v['net']:.1f}", usd(v["per_incident"]),
+                                 usd(v["per_incident"] * inc_m), usd(v["annual"])])
+            st.markdown(title("Scenarios side by side", f"Assumes {inc_m:,} incidents a month, every one like the scenario") + html_table(
+                ["Scenario", "Customers hear at (min)", "Today's first info at (min)", "Contacts avoided", "Saved per incident",
+                 "Saved per month", "Saved per year"], rows)
                 + '<div class="note" style="margin-top:10px">Reference: the Part 1 model assumed about 35% of outage contacts avoided, '
                   "about $0.95M a year gross, for 1,500 incidents a month. Scenario A lands close to that because this timeline "
                   "model was built to be consistent with it. That is a consistency check, not independent evidence. Scenario B is "
-                  "lower because its map is less accurate and the evidence arrives later. Running costs (SMS, AI) are not "
-                  "subtracted here.</div>".replace("$", "&#36;"), unsafe_allow_html=True)
+                  "lower because its map is less accurate and the evidence arrives later. Running costs are shown separately "
+                  "on the yearly card above.</div>".replace("$", "&#36;"), unsafe_allow_html=True)
 
         eb = early_broadcast(frames, p)
         if eb:
@@ -954,7 +1079,7 @@ def render_impact(frames):
                 cards = [kpi(f"Extra contacts avoided by messaging at minute {eb['minute']}", f"{eb['extra_contacts']:.1f}",
                              f"About {usd(eb['extra_dollars'])}"),
                          kpi("Customers possibly told wrongly at that moment", f"{eb['wrongly_told']}",
-                             "People not affected who would still get the message", "#F4506B")]
+                             "People not affected who would still get the message", "#B3382C")]
                 st.markdown(title("Why not message at the first sign of trouble?")
                             + '<div class="kpis" style="grid-template-columns:repeat(2,1fr)">' + "".join(cards) + "</div>"
                             + '<div class="note" style="margin-top:10px">Waiting for stronger evidence costs little in this model, while '
@@ -977,20 +1102,27 @@ def main():
         st.button("Reset demo", on_click=_reset)
         st.caption("All data is invented. Nothing is sent to customers.")
 
-    st.markdown(
-        '<div class="hdr"><div class="brand">'
-        '<svg width="40" height="40" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#14304A"/>'
-        '<path d="M9.5 15a12 12 0 0 1 17 0" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round"/>'
-        '<path d="M13.2 18.8a6.8 6.8 0 0 1 9.6 0" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>'
-        '<circle cx="18" cy="23.5" r="2.6" fill="#F4506B"/></svg>'
-        '<div><div class="bt">Outage Early-Warning</div><div class="bs">Network operations console · Broadband</div></div></div>'
-        '<div><span class="chip amber">SIMULATED DATA</span><span class="chip">Nothing is sent to customers</span></div></div>',
-        unsafe_allow_html=True)
+    hdr = st.empty()
 
-    choice = st.segmented_control("Scenario", SCENARIOS, default=SCENARIOS[0], key="scenario",
-                                  on_change=_on_scenario, label_visibility="collapsed") or SCENARIOS[0]
+    cn, cs = st.columns([5, 6], vertical_alignment="center")
+    with cn:
+        with st.container(key="view_nav"):
+            view = st.segmented_control("View", VIEWS, default=VIEWS[0], key="view", on_change=_on_view,
+                                        label_visibility="collapsed") or VIEWS[0]
+    with cs:
+        choice = st.segmented_control("Scenario", SCENARIOS, default=SCENARIOS[0], key="scenario",
+                                      on_change=_on_scenario, label_visibility="collapsed") or SCENARIOS[0]
+    executive = view == VIEWS[1]
+    hdr.markdown(header_html("Executive view · Broadband operations" if executive else "Network operations console · Broadband"), unsafe_allow_html=True)
+    if executive:
+        st.markdown(EXEC_CSS, unsafe_allow_html=True)
     frames = FRAMES[choice]
     mins = [f["minute"] for f in frames]
+
+    if executive:
+        render_impact(choice, frames)
+        return
+
     name, blurb = SCEN_INFO[choice[0]]
     st.markdown(f'<div class="scen-t">{esc(name)}</div><div class="scen-d">{esc(blurb)}</div>', unsafe_allow_html=True)
 
@@ -1011,11 +1143,7 @@ def main():
     pool = TICKET_POOL[choice[0]]
     tickets = random.Random(minute).sample(pool, min(4, len(pool))) if ev["tickets_last_15min"] else []
 
-    tab1, tab2 = st.tabs(["Operations console", "Business impact"])
-    with tab1:
-        render_console(choice, frames, ev, tier, reasons, tickets, sim_fail, minute)
-    with tab2:
-        render_impact(frames)
+    render_console(choice, frames, ev, tier, reasons, tickets, sim_fail, minute)
 
     if ss.get("playing"):
         i = mins.index(minute)
