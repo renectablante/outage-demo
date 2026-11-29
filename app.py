@@ -437,15 +437,16 @@ color:#04201C;border-color:transparent;box-shadow:0 8px 22px rgba(45,212,191,.38
 .xhead h2{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:400;color:var(--text);margin:0;letter-spacing:-.01em;line-height:1.15;}
 .xhead p{font-size:15.5px;color:var(--muted);margin:8px 0 0;max-width:980px;line-height:1.55;}
 .xcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 18px;}
-.xcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28);}
+.xcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28);container-type:inline-size;}
 .xcard.main{border-top:5px solid var(--teal);}
 .xcard .xl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 .xcard .xrow{display:flex;gap:24px;margin-top:14px;align-items:stretch;}
 .xcard .xb{flex:1;min-width:0;}
+.xcard .xb:first-child{flex:1.7;}
 .xcard .xdiv{width:1px;background:var(--line);}
 .xcard .xk{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:6px;}
-.xcard .xv{font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:1;color:var(--text);letter-spacing:-.02em;}
-.xcard .xv.sm{font-size:34px;color:var(--muted);}
+.xcard .xv{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,9cqw,42px);line-height:1;color:var(--text);letter-spacing:-.02em;white-space:nowrap;}
+.xcard .xv.sm{font-size:clamp(20px,7cqw,34px);color:var(--muted);}
 .xcard .xn{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.4;}
 .xcard .xf{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:13px;color:var(--muted);line-height:1.45;}
 .xcard .xf b{color:var(--text);}
